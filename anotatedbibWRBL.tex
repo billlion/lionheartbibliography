@@ -1,43 +1,616 @@
-\documentclass[]{article}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[backend=biber,style=authoryear,sorting=nyt,maxcitenames=2,maxbibnames=20]{biblatex}
+\addbibresource{mypubls-ordered.bib}
+\usepackage[hidelinks]{hyperref}
 
-%opening
-\title{An annotated bibliography of the  scientific publication of William Robert Breckon Lionheart}
-\author{William RB Lionheart}
+\title{A guide to the research publications of\\William Robert Breckon Lionheart}
+\author{William R. B. Lionheart}
+\date{December 2026}
 
 \begin{document}
-
 \maketitle
 
+\section*{About this guide}
+
+This is a selective, thematic account of the publications, intended to help
+researchers find papers relevant to their own problems and understand how
+the different strands of work relate to one another. It is not a complete
+bibliography, nor a history of the fields concerned. The account emphasises
+the mathematical questions, the physical measurements that motivate them,
+and the reconstruction methods developed in collaboration with researchers
+in other disciplines. The choice of papers reflects those connections
+rather than a ranking by citation count. The accompanying reverse
+chronological bibliography provides a more comprehensive list.
+
+Several themes recur: what can in principle be determined by measurements,
+the stability of that determination, the choice of experimental geometry,
+and the implementation and testing of numerical reconstruction algorithms.
+The distinction between uniqueness, stability and useful reconstruction
+with finite noisy data is important throughout.
 
 \section{Brief biography}
-Lionheart is an applied mathematician born in 1962 in Oxford. His birth name was William Robert Breckon and is known as Bill.   He gained a BSc (1st class honours) in Mathematics from Warwick University in 1983, studied dynamical systems ad differential Geometry as a Harkness Fellow at University of California Berkeley 1983-1985 where he passed the candidacy exam for a PhD. He started a PhD in Electrical Impedance Tomography in 1985 at Oxford Polytechnic which he finished in 1990, having been appointed a lecturer there in 1987.  He left what had become Oxford Brookes University in 1999 as a senior lecturer where he moved to UMIST. He was a Reader then Professor of Applied Mathematics at UMIST, which became The University of Manchester where he works to date.
 
-\section{Electrical Impedance Tomography}
+Lionheart is an applied mathematician born in 1962 in Oxford. His birth
+name was William Robert Breckon, and he is known as Bill. He gained a BSc
+(first class honours) in Mathematics from the University of Warwick in
+1983 and studied dynamical systems and differential geometry as a
+Harkness Fellow at the University of California, Berkeley, from 1983 to
+1985, where he passed the candidacy examination for a PhD. He started a
+PhD in electrical impedance tomography (EIT) in 1985 at Oxford
+Polytechnic, completing it in 1990, having been appointed a lecturer
+there in 1987. He left what had become Oxford Brookes University in
+1999 as a senior lecturer to move to UMIST. He was a Reader and then
+Professor of Applied Mathematics at UMIST, which became part of the
+University of Manchester, where he continues to work.
 
-Lionheart's PhD thesis was in ``Image Reconstruction in Electrical Impedance Tomography''\cite{breckon1990image}, under the supervision of Michael Pidcock. His external supervisor was David Barber at Sheffield University. He worked on practical but mathematically sound reconstruction algorithms with an emphasis on biomedical application. Early contributions included understanding the linearization and its illposedness \cite{breckon1988ill} \cite{breckon1988progress} \cite{breckon1988data}. Parallel implementation of reconstruction algorithms \cite{breckon1990parallelism} and the modelling of electrodes \cite{paulson1992electrode}. He contributed to the design of tank phantoms \cite{paulson1992hybrid}. The effect of  aniosotropy of tissues \cite{breckon1992problem}  and the importance of boundary shape were important themes. 
+The publications from the early part of this account appear under the
+name Breckon as well as Lionheart.
 
+\section{Biomedical and computational electrical impedance tomography (EIT)}
 
-\section{Magnetic induction tomography and metal detection}
+\paragraph{Oxford: reconstruction and measurement.}
+Lionheart's PhD thesis was on image reconstruction in electrical impedance
+tomography \parencite{breckon1990image}, under the supervision of Michael
+Pidcock. His external supervisor was David Barber at Sheffield University.
+The aim was to develop practical, mathematically sound reconstruction
+algorithms, with particular emphasis on biomedical applications. In EIT
+one attempts to infer the electrical properties of a body by applying
+currents and measuring voltages at its boundary. Early work with Pidcock
+considered linearisation, ill-posedness, the effect of data errors and
+the scope for nonlinear reconstruction
+\parencite{breckon1988ill,breckon1988progress,breckon1988data}.
 
-\section{Attenuation tomography}
+A feature of the Oxford work was the close connection between the mathematical
+and instrumental aspects of the problem. Work with Kevin Paulson and Pidcock
+addressed parallel reconstruction, electrode modelling, test phantoms and
+the selection of current patterns for informative measurements
+\parencite{breckon1990parallelism,paulson1992electrode,paulson1992hybrid,paulson1993optimal}.
+The adaptive current tomograph developed with Zhu, Lidgey, McLeod and
+colleagues explored how measurement patterns could be changed in response to
+the data \parencite{zhu1993adaptive,zhu1994development}. The POMPUS algorithm
+was a contribution to the efficient solution of the nonlinear reconstruction
+problem \parencite{paulson1995pompus}. Work on chest imaging and the temporal
+analysis of image sequences illustrates the biomedical motivation
+\parencite{mcleod1995chest,lionheart1997time,kerrouche2001physiological}.
+The role of anisotropy and the geometry of the body are considered in the
+next section. In the retrospective preface to the electronic edition of
+his thesis, Lionheart recalls how requests for copies of the thesis led
+to contacts with young researchers including Andrea Borsic and Manuchehr
+Soleimani. Both names recur in the later bibliography.
 
-\section{Tensor tomography}
+\paragraph{Manchester: finite elements, regularisation and shared software.}
+The development of EIDORS (Electrical Impedance and Diffuse Optical
+Reconstruction Software) provided a way of making numerical methods
+available to other investigators. The early software papers document the
+two-dimensional MATLAB implementation developed with Vauhkonen and
+colleagues and the three-dimensional toolkit developed with Nicholas
+Polydorides \parencite{vauhkonen2001matlab,polydorides2002matlab}.
+The review of reconstruction algorithms
+\parencite{Lionheart2003eit} is a useful entry point for readers interested
+in the numerical issues, including three-dimensional modelling and the
+risk of testing an inverse method with data generated by an unrealistically
+similar forward model.
 
-\section{Polarized neutron tomography}
+Subsequent work with Andy Adler on the structure of EIDORS
+\parencite{adler2006uses} was concerned not just with providing individual
+algorithms, but with making implementations reusable, comparable and easier
+to check. This was complemented by research on iterative reconstruction,
+spatial regularisation and temporal data
+\parencite{polydorides2002krylov,borsic2002generation,adler2007temporal}.
+The paper on total variation regularisation with Borsic, Graham and Adler
+\parencite{borsic2010vivo} connects an edge-preserving regulariser with
+reconstruction from in vivo EIT data.
 
-\section{Polarized light tomography}
+\paragraph{Lung imaging and the evaluation of reconstruction.}
+GREIT was a collaborative effort to agree on the desirable properties of
+linear difference reconstruction for lung imaging
+\parencite{adler2009greit}. It is a natural starting point for users who
+need a practical reconstruction method and a framework for assessing
+image quality. The associated research on finite-element mesh variability,
+errors in the assumed body shape and electrode movement is particularly
+relevant when the forward model cannot be assumed to be exactly known
+\parencite{adler2011minimizing,grychtol2012impact,boyle2017methods}.
+Work on mutual information as an image quality measure and on ventilation
+and lung compliance connected the reconstruction problem more closely to
+the physiological interpretation of the images
+\parencite{crabb2014mutual,tregidgo2014regional}. Later work with Basu,
+Crabb, Green, Wright and others considered signal transients and measurement
+systems intended for lung-protective ventilation
+\parencite{basu2018model,wright201864}.
 
-\section{Navigation and geometry}
+For a researcher entering EIT, the reconstruction review, the EIDORS
+software papers and GREIT give complementary introductions: the first
+explains the numerical problem, the second provides a practical framework,
+and the third gives an application-oriented standard of comparison.
 
-\section{Data sets}
+\section{Inverse boundary value problems}
 
-\section{Popular articles and public communications of science}
+The mathematical EIT problem is closely connected with Calder\'on's
+inverse conductivity problem. One seeks to determine a coefficient in
+an elliptic partial differential equation from its boundary input-output
+map. Whereas practical EIT commonly uses a finite number of electrodes,
+the continuum problem makes it possible to investigate uniqueness and
+instability separately from discretisation. The early papers on
+mathematical aspects and anisotropy
+\parencite{breckon1987mathematical,breckon1992problem} reflect this
+strand of the work.
 
-\section{Obituaries}
+\paragraph{Anisotropy and geometry.}
+A central difficulty with anisotropic conductivity is the invariance of
+the boundary measurements under changes of coordinates that fix the
+boundary. The 1997 paper on conformal uniqueness
+\parencite{Lionheart1997conformal} asks what happens if the conductivity is
+known up to an unknown scalar factor. It relates the question to conformal
+geometry and establishes uniqueness under two sets of hypotheses, including
+a result conditional on uniqueness modulo boundary-fixing diffeomorphisms.
+It is important to distinguish these hypotheses from unrestricted
+uniqueness for smooth anisotropic conductivities.
+
+The paper on boundary shape \parencite{lionheart1998boundary} examines
+the converse practical issue: if the body shape is wrong, to what extent
+can a change in conductivity explain the measurements? It helps explain
+why geometric errors need to be considered in reconstruction. Work with
+Kolehmainen, Arridge, Vauhkonen and Kaipio on the boundaries of piecewise
+constant coefficients addressed a more explicitly geometric class of
+inverse problems \parencite{kolehmainen1999recovery}. The paper on
+harmonic differential forms, with Mark Joshi
+\parencite{joshi2005inverse}, develops boundary determination methods for
+a geometric inverse boundary problem. Work with Romina Gaburro on
+monotone families of metrics and on anisotropic absorption pursues
+related questions under structural assumptions
+\parencite{gaburro2009recovering,gaburro2010determining}.
+
+The experimental relevance of partial knowledge of anisotropy is
+illustrated by the collaboration with Abascal and colleagues on anisotropic
+media with known eigendirections
+\parencite{abascal2011electrical}. Anisotropic finite element reconstruction
+also provides a link back to computational EIT
+\parencite{lionheart2010finite}.
+
+\paragraph{Diffuse optical tomography.}
+With Simon Arridge, Lionheart showed that steady-state measurements
+described by the diffusion approximation do not uniquely determine both
+the absorption and diffusion coefficients without additional information
+\parencite{arridge1998nonuniqueness}. This is a useful example of a
+non-uniqueness result that guides the choice of data or unknowns in an
+experiment. Work with Doeva, Gaburro and Nolan on time-harmonic diffuse
+optical tomography addresses boundary stability in a related model
+\parencite{doeva2022lipschitz}.
+
+\paragraph{Spectral analysis of the linearised problem.}
+The question of the singular system of the linearised inverse problem,
+already present in the early EIT research, is revisited in the 2026
+preprint \parencite{lionheart2026diagonalization}. For the linearised
+Schr\"odinger formulation on the unit disk, a particular normalisation
+of the measurement space by multiplicities makes the normal operator
+amenable to explicit spectral analysis. The work gives a continuous
+diagonalisation with full angular dependence and describes the exponential
+attenuation in the spectral parameter. The choice of measurement norm is
+an essential part of the result; the preprint should not be read as an
+ordinary compact-operator SVD for every possible EIT measurement norm.
+
+\section{Industrial electrical and electromagnetic tomography}
+
+The industrial applications grew out of many of the same numerical
+questions as biomedical EIT, but with different material properties,
+sensor arrangements and reconstruction objectives. Electrical resistance
+tomography (ERT), electrical capacitance tomography (ECT) and magnetic
+induction tomography (MIT) allow complementary measurements of electrical
+and magnetic properties. In process tomography it is often the distribution
+of phases or material within a vessel or pipe that is of interest.
+
+A series of collaborations with Manuchehr Soleimani, Anthony Peyton and
+others considered how to model magnetic induction measurements and their
+sensitivities in three dimensions, then use those models for regularised
+reconstruction \parencite{lionheart2003sensitivity,soleimani2003image,soleimani2004image}.
+Work on steel flow during continuous casting provides an example in which
+the measurement must be made in a difficult industrial environment
+\parencite{higson2003development,soleimani2004molten}. The papers on
+magnetostatic permeability tomography and high-contrast conductivity
+imaging explore different material regimes
+\parencite{soleimani2004magnetostatic,soleimani2007image}.
+
+The electrical capacitance work made use of nonlinear forward models,
+level-set descriptions of interfaces and total variation regularisation
+\parencite{soleimani2004reconstruction,soleimani2004improvement,soleimani2005nonlinear2}.
+Work with Tamburrino and Rubinacci on inversion for two-phase materials,
+and with Aykroyd on resistance monotonicity, illustrates the use of
+physical constraints rather than treating all voxel values as unrelated
+unknowns \parencite{tamburrino2003non,aykroyde2006conditional}.
+
+Other applications have included detecting juvenile and knot wood in pine
+logs \parencite{steel2007eit,cooper2008detecting}, and the investigation of
+conductivity in two-dimensional materials using machine-learning-assisted
+EIT \parencite{coxson2022machine}. These illustrate how the same mathematical
+modality can be adapted to quite different instruments and length scales.
+
+\section{Electromagnetic object characterisation and metal detection}
+
+Whereas industrial tomography aims to reconstruct a spatial distribution,
+in many detection problems one seeks a description of an individual object
+from measurements made at a distance. If an object is small relative to
+the relevant measurement scale, the perturbation of the field can be
+represented by a much smaller set of coefficients than a voxel model.
+
+Early work on locating a grounded object and the feasibility of a
+tomographic walk-through metal detector
+\parencite{berkel2007reconstruction,ma2007feasibility} provides applications
+for this approach. It led to a sustained collaboration with Paul Ledger
+on magnetic polarizability tensors (MPTs). The asymptotic study of
+electromagnetic field perturbations \parencite{ledger2013perturbation}
+and the paper on the properties of the MPT \parencite{ledger2016understanding}
+are useful starting points for the underlying mathematical model.
+The MPT describes a leading-order magnetic response in the appropriate
+small-object eddy-current regime. Its entries depend on geometry,
+material properties and frequency, so the frequency dependence offers
+information for characterisation beyond the detection of an object.
+
+Subsequent papers include an explicit representation of the tensor,
+its generalisation to higher-order descriptors, and analysis of the
+response from multiple conducting permeable objects
+\parencite{ledger2018explicit,ledger2018generalised,ledger2019characterisation}.
+The papers on symmetry and minimal harmonic tensor characterisations,
+and on the properties of generalised tensors, address what information
+these descriptors retain about an object
+\parencite{ledger2022minimal,ledger2023properties}.
+Measurement of the MPT for non-symmetric objects provides an experimental
+counterpart \parencite{ozdeuger2023measuring}. Recent studies address the
+transition toward wave propagation and the comparison of symmetric
+matrices in object identification
+\parencite{ledger2024characterising,ledger2026far}.
+
+There is a related biological application in work with Taufiq Khairuddin
+on electric fish. The ordinary first-order electric polarisation tensor
+provides a model with which to investigate how objects might be
+distinguished from their effect on an electric field
+\parencite{khairuddin2016characterization,lionheart2017polarization}.
+The analogy is useful, but the electric polarisation tensor and the
+frequency-dependent magnetic polarizability tensor should not be confused.
+
+\section{Computed tomography and computational imaging}
+
+\paragraph{Fast and non-standard scanning geometries.}
+One motivation for the X-ray CT work was the reconstruction of images from
+instruments without the usual rotating source-detector arrangement.
+In the rebinning work with Marta Betcke, the geometry of a switched-source
+scanner leads to cone-beam measurements that are asymmetrically truncated;
+the usual complete-data reconstruction formulas are consequently not
+directly applicable. The two-part study of multi-sheet surface rebinning
+\parencite{betcke2013approximation,betcke2013multi} describes the approximation
+and correction of these data for reconstruction. Work with William Thompson,
+Edward Morton and colleagues considered source switching, fast imaging of
+dynamic processes and matched forward and backprojection
+\parencite{thompson2011optimisation,thompson2014gpu,thompson2015high}.
+
+In materials imaging the sample can constrain the measurement geometry.
+Laminography is particularly useful for extended planar objects; the
+collaboration led by Fisher and colleagues demonstrated a tilted scan
+geometry using a conventional laboratory CT machine
+\parencite{fisher2019laminography}. Another collaboration explored the
+requirements for in-process dimensional metrology using X-ray CT
+\parencite{warnett2016towards}. In both cases the instrument and the intended
+measurement, not just the reconstruction algorithm, matter.
+
+\paragraph{Iterative reconstruction and correlated data.}
+Work with Daniil Kazantsev and colleagues explored the use of spatial and
+temporal correlations in the reconstruction of changing objects, rather
+than independently reconstructing each time frame
+\parencite{kazantsev20154d,kazantsev2015employing,kazantsev2016temporal}.
+Similar ideas apply to spectral or multimodal measurements, where the
+different channels contain complementary structural information
+\parencite{kazantsev2014novel,kazantsev2018joint}. The studies of
+regularisation with incomplete projection data and the SparseBeads
+benchmark with Jakob J{\o}rgensen, Sophia Coban and colleagues offer
+examples for evaluating the effects of undersampling and exposure
+\parencite{jorgensen2016effect,jorgensen2017sparsebeads}.
+
+\paragraph{Reusable algorithms and education.}
+The Core Imaging Library (CIL) developed in the context of the
+Collaborative Computational Project in Tomographic Imaging (CCPi)
+provides an open-source Python framework for combining tomography
+operators, data models and optimisation algorithms. The first paper
+describes the software architecture and examples, while the second
+addresses multichannel reconstructions, including dynamic and spectral CT
+\parencite{jorgensen2021cil,papoutsellis2021cil}. This collaborative
+development is analogous to EIDORS in the EIT community: the framework
+makes it easier to test a reconstruction strategy with shared components
+and common datasets. The book with Per Christian Hansen and Jakob
+J{\o}rgensen \parencite{hansen2021computed} provides an introduction to
+the mathematical background and computational practice of CT, and is a
+good starting point for students and researchers entering the subject.
+
+\section{Strain, stress and eigenstrain tomography}
+
+\paragraph{Photoelasticity.}
+An early motivation for tensor tomography was the reconstruction of
+stress in transparent photoelastic materials using polarized light.
+With Hanno Hammer and Rachel Tomlinson, Lionheart worked on the relation
+between integrated optical measurements and tensor ray transforms
+\parencite{hammer2004application,hammer2004recent,tomlinson2004development}.
+Unlike conventional scalar CT, these measurements involve directional
+information about a tensor field. In an appropriate small-birefringence
+or linearised model, tensor ray transform theory provides a way of
+separating measurement geometry from the material law.
+
+\paragraph{Diffraction and Bragg-edge measurements.}
+The 2015 paper with Philip Withers \parencite{lionheart2015diffraction}
+is a useful starting point for diffraction strain tomography. It
+distinguishes the distribution of strain within a ray path from moments
+of diffraction data accumulated along it. A suitable moment yields
+transverse ray transform information about the strain tensor; the paper
+gives a complete-data inversion and a criterion for using six rotation
+directions. It also explains why a simple interpretation of Bragg-edge
+transmission as mean longitudinal strain does not, on its own, determine
+the distribution of strain. These are different forward models and should
+not be treated as interchangeable.
+
+The collaboration on scanning electron diffraction
+\parencite{tovey2020scanning} examines strain imaging in a different
+experimental setting. The work on extracting the second moment of
+a strain distribution from neutron Bragg edges
+\parencite{fogarty2022recovering} explores how additional information
+might be obtained from the shape of the measured edge rather than
+from its position alone.
+
+\paragraph{Equilibrium and the longitudinal ray transform.}
+The longitudinal ray transform of a symmetric tensor integrates its
+contraction with the ray direction twice. It has a null space containing
+potential tensor fields, and hence does not determine an arbitrary
+symmetric tensor field. Elastic strain, however, is subject to mechanical
+equilibrium through the stress-strain relation. Work with Chris Wensrich,
+Sean Holman, Mat\'ias Courdurier, Anna Polyakova, Ivan Svetov and colleagues
+uses this additional information. The 2024 paper
+\parencite{wensrich2023direct} gives a direct inversion for two-dimensional
+plane-stress and plane-strain problems. The subsequent paper
+\parencite{wensrich2025general} treats two and three dimensions and
+establishes recovery under assumptions including a connected object
+with a connected boundary. These results qualify the earlier discussion
+of the limitations of Bragg-edge data: constraints from elasticity can
+make recoverable a field that is not determined as an arbitrary tensor.
+
+\paragraph{Inverse eigenstrain problems.}
+A further distinction is between recovering elastic strain or stress
+and recovering the eigenstrain, the strain that would be present if
+the material could relax without the elastic constraints. The 2025 paper
+on inverse eigenstrain problems \parencite{wensrich5182545well}
+examines the null space of this inverse problem and the consequences
+for interpreting reconstructed eigenstrains. It also describes how an
+eigenstrain formulation can help enforce equilibrium when measurements
+are incomplete.
+
+The 2026 paper \parencite{wensrich2026uniqueness} gives counterexamples
+to recovery from a single measured strain component in a specific
+high-energy X-ray eigenstrain tomography setting. It then examines
+conditions on additional measured components in an isotropic sample.
+The distinction between uniqueness of the elastic strain and
+uniqueness of the eigenstrain remains important. The related 2026
+preprint on single-axis diffraction \parencite{wensrich2026single}
+continues the study of which information equilibrium supplies: for
+isotropic elastic samples with known elastic constants and non-zero
+Poisson's ratio, the authors obtain uniqueness with single-axis
+transverse ray transform data and derive conditional stability estimates.
+
+For experimental researchers, the 2015 diffraction paper, the 2024 and
+2025 LRT papers, and the two eigenstrain papers provide a route from the
+measurement models to practical questions about the sufficiency of the
+data and constraints.
+
+\section{Texture and diffraction tomography}
+
+Crystallographic texture describes the distribution of orientations of
+crystals in a polycrystalline material. A reconstruction of texture is
+therefore not simply a reconstruction of one scalar per voxel. It differs
+also from the estimation of crystalline phase fractions and from the
+strain-induced displacement of diffraction peaks. Nevertheless, the
+three problems are connected by the information available in
+spectrally resolved diffraction and scattering measurements.
+
+The papers on diffraction strain and the transverse ray transform
+\parencite{lionheart2015diffraction,lionhear2021diffraction} provide
+mathematical background for directional reconstruction. The study
+with Ametova and colleagues of crystalline phase discrimination by
+time-of-flight neutron tomography \parencite{ametova2021crystalline}
+illustrates reconstruction of spectral information from low-count data,
+using regularisation that exploits distinct spatial and spectral
+properties. This concerns phase discrimination, not full recovery of an
+orientation distribution.
+
+A natural further question is which function of orientation is determined
+by a specified set of diffraction or scattering data. The distinction
+between attenuation, strain, texture and scattering anisotropy is
+especially relevant in formulating inverse problems for neutron
+transmission and for small- and wide-angle X-ray scattering. The
+transverse ray transform work and the rich tomography perspective
+introduced in the next section give possible routes for analysing
+such models. This remains a developing area of the bibliography;
+the older papers should not be presented as results establishing
+uniqueness of general texture reconstruction.
+
+\section{Tensor and rich tomography}
+
+\paragraph{Ray transforms of tensor fields.}
+Tensor tomography differs from scalar tomography because the
+quantity integrated along a ray depends on its direction, and a
+measurement can encode different contractions or projections of the
+tensor. The paper with Vladimir Sharafutdinov on the linearised
+polarization tomography problem with incomplete data
+\parencite{lionheart2009reconstruction} develops reconstruction
+approaches in this setting. The paper with Naeem Desai on the
+transverse ray transform \parencite{desai2016explicit}
+gives an explicit filtered-backprojection algorithm for a symmetric
+rank-two field in three dimensions using data from three orthogonal
+rotation axes. It also distinguishes the general case, for which two
+axes are insufficient, from a potential field for which a two-axis
+reconstruction can be given. This is a useful mathematical complement to
+the diffraction strain paper, whose experimentally derived moment
+data have a different form.
+
+\paragraph{Polarized light and polarization tomography.}
+The photoelasticity papers discussed in the preceding section were
+concerned with stress, but are also examples of polarization tomography.
+Work with C. J. P. Newton on nematic liquid crystal director
+profiles \parencite{lionheart2007analysis} applies singular-value
+analysis to a different optical inverse problem. The paper on
+visualisation of the singularities of planar symmetric tensor fields
+\parencite{liu2008lemon} concerns the representation of tensor data
+rather than the inversion of a ray transform. Together these papers
+illustrate computational issues that arise when the reconstructed
+quantity has direction as well as magnitude.
+
+\paragraph{Polarimetric neutron tomography.}
+In polarized neutron imaging of magnetic fields, spin evolves as a
+neutron travels through the sample. For finite fields the rotations
+associated with different parts of the path need not commute, so
+the forward map is a non-Abelian ray transform, not merely a line
+integral of a magnetic field component. The experimental collaboration
+with Morten Sales, Markus Strobl and colleagues
+\parencite{sales2018three} investigated three-dimensional magnetic
+field reconstruction from polarization measurements. The subsequent
+mathematical study \parencite{desai2020polarimetric} establishes
+uniqueness for smooth compactly supported magnetic fields with complete
+data and analyses linearisation and numerical reconstruction.
+It is an example in which the physical evolution equation and the
+geometry of a noncommutative integral transform are directly connected.
+
+\paragraph{Other forms of rich data.}
+The term rich tomography is used here for imaging in which a
+measurement records more than one scalar along a ray, for example
+a spectrum, a diffraction pattern or polarization information.
+Compton scattering tomography uses information about scattering to
+obtain a different integral geometry from conventional attenuation
+tomography; the paper with James Webber
+\parencite{webber2018three} treats a three-dimensional version of that
+problem. Histogram tomography \parencite{lionheart2019histogram}
+develops a more general perspective: a measurement may encode
+information about the distribution of a property along a ray, rather
+than just its integral. In favourable circumstances the moments
+of this distribution are related to other ray transforms. The point
+of this framework is to identify which additional information is
+available and which aspects of the inverse problem remain ambiguous.
+It gives a connection between the mathematical theory and applications
+in spectroscopy and diffraction.
+
+\section{Other biomedical imaging}
+
+\paragraph{Positron emission tomography.}
+A collaboration with Andrew Reader, Julian Matthews, Fotis Kotasidis,
+Georgios Angelis, Pawe{\l} Markiewicz and colleagues considered quantitative
+PET reconstruction. Work on the spatially varying point spread function
+and on printed activity distributions provided ways of characterising
+and testing the spatial resolution of a scanner
+\parencite{kotasidis2011single,markiewicz2011custom}.
+Other papers considered acceleration of iterative reconstruction,
+direct estimation of dynamic parametric images and the consequences
+of errors in kinetic models
+\parencite{angelis2011performance,angelis2013acceleration,kotasidis2011impact,angelis2014evaluation}.
+This strand shares with EIT and CT an interest in how accurately the
+forward model must be represented for useful quantitative inference.
+
+\paragraph{Proton therapy verification.}
+In particle therapy the range of the treatment beam within tissue is
+an important quantity to verify. The NOVO collaboration considers
+measurements of secondary particles, in particular prompt gamma
+rays and fast neutrons, as sources of information about the beam range
+\parencite{pettersen2022oc,meric2023hybrid}. This is not PET in the
+conventional sense. The reconstruction problems are governed by their
+own emission and detector models. Later work with Setterdahl, Skjerdal
+and colleagues considers detector geometry and position resolution,
+image reconstruction using learned priors, and computational prompt
+gamma-ray spectroscopy
+\parencite{setterdahl2025evaluating,setterdahl2025enhancing,skjerdal2026range}.
+The early optical tomography non-uniqueness paper is discussed in the
+inverse boundary value problems section.
+
+\section{Radar and wave-based imaging}
+
+Radar imaging provides a further example of a physical measurement
+process in which the geometry can be as important as the numerical
+method. Work with Francis Watson on singular-value analysis of
+ground-penetrating radar full-wave inversion
+\parencite{watson2014svd} examines the information content of the
+measurement model. The later work on through-wall multistatic
+synthetic aperture radar investigates the consequences of wave
+transmission through an intervening material
+\parencite{watson2024resolving}. Work on coherent image
+regularisation and inverse synthetic aperture radar motion estimation
+extends this strand to the numerical processing of complex-valued data
+and target motion \parencite{huxley2025isar,watson2025regularisation}.
+
+The paper on multistatic anisotropic travel-time imaging
+\parencite{desai2026multistatic} connects radar and sonar imaging to
+the theory of tensor tomography. With separated transmitters and
+receivers, the isochrones of travel time need not be straight lines.
+Directional dependence of reflectivity introduces additional tensor
+structure. Approximations by lines and the corresponding tensor
+ray transforms help identify ambiguities in the simplified model.
+This is another instance of an integral-geometric problem arising
+from a practical imaging modality.
+
+\section{Other applied mathematics and inverse problems}
+
+Not all the work is concerned with imaging. Research with Nicholas
+Polydorides and Eskild Storteig addresses the forward and inverse
+problems of towed cables in marine applications, including estimation
+of ocean currents from cable measurements
+\parencite{polydorides2008forward,polydorides2009ocean,storteig2010current}.
+Although the physical model is quite different from tomography, the
+central question of what can be inferred from indirect measurements
+is familiar.
+
+Work on navigation with Peter Moses and Clark Kimberling
+\parencite{lionheart2020geometry} concerns the geometry of probability
+contours for a position fix obtained from multiple lines of position.
+It provides a connection to estimation and uncertainty in navigation
+rather than to imaging. Earlier work with T. A. York and colleagues
+investigated specialised computational hardware for finite element
+modelling \parencite{york2002custom,komarudin2003prototype}, reflecting
+the interest in the efficient implementation of forward solvers that
+also appears in the tomography software.
+
+\section{Data, software and reproducibility}
+
+A recurring feature of the work is the provision of resources that
+can be used by other researchers. In addition to EIDORS and CIL,
+the SparseBeads benchmark \parencite{jorgensen2017sparsebeads} is
+an example of a dataset that supports investigation of reconstruction
+from few projections. Experimental papers on PET phantoms and
+spectral neutron tomography provide further examples of the importance
+of data and forward models for testing reconstruction.
+
+The publication list is maintained at
+\url{https://github.com/billlion/lionheartbibliography}.
+There is also a collection of research software at
+\url{https://github.com/billlion}.
+For software and datasets, researchers should consult the associated
+paper or repository for the version, licence and instructions relevant
+to the experiment. The software papers are part of the research
+programme, not merely adjuncts to the theoretical results.
+
+% The original draft also reserved sections for popular articles, public
+% communication of science and obituaries. These may be added when the
+% author has supplied or checked the relevant publication details.
+
+\section*{Acknowledgements}
+
+This guide describes work undertaken with many collaborators. Their
+contributions are reflected in the authorship of the cited papers;
+the selection of papers here is not an attempt to allocate individual
+credit within joint work.
+
+ChatGPT 6.2 Sol assisted in the preparation of the initial draft,
+including the organisation of the research themes, the selection of
+milestone publications and the drafting of the historical narrative
+from the existing bibliography and published sources. The draft is
+intended for review and revision by the author, particularly in
+respect of personal recollections and the historical context.
 
 \section*{Copyright}
-This document is published under Creative Commons Attribution 4.0 International (CC BY 4.0) licence. It is copyright \textcopyright William Robert Breckon Lionheart.
 
-\bibliography{mypubls-ordered}
-\bibliographystyle{plain}
+This document is published under the Creative Commons Attribution
+4.0 International (CC BY 4.0) licence. It is copyright
+\textcopyright\ William Robert Breckon Lionheart.
+
+\printbibliography[title={Selected references}]
 \end{document}

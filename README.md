@@ -27,10 +27,10 @@ Run the standard-library-only validation script before building:
 
 ```sh
 python3 validate_categories.py
-pdflatex BiblioBLreverse
+pdflatex -shell-escape BiblioBLreverse
 biber BiblioBLreverse
-pdflatex BiblioBLreverse
-pdflatex BiblioBLreverse
+pdflatex -shell-escape BiblioBLreverse
+pdflatex -shell-escape BiblioBLreverse
 ```
 
 The validator checks coverage, category names, unknown or repeated keys,
@@ -40,3 +40,22 @@ it does not automatically delete or merge bibliographic records.
 The existing publication list has been classified without adding or
 removing records; reconciliation with external citation indexes is a
 separate task.
+
+
+## Annotated research guide
+
+The thematic guide in `anotatedbibWRBL.tex` is a selective historical
+account with author–year references; it uses the same master BibTeX
+file as the reverse-chronological list. Build it from the repository root:
+
+```sh
+pdflatex anotatedbibWRBL
+biber anotatedbibWRBL
+pdflatex anotatedbibWRBL
+pdflatex anotatedbibWRBL
+```
+
+The guide is an initial draft for author review and is credited to
+William R. B. Lionheart, with an acknowledgement of ChatGPT 6.2 Sol's
+assistance. The additional milestone records are not a comprehensive
+reconciliation with OpenAlex.
