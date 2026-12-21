@@ -1,316 +1,91 @@
 \documentclass{article}
 \usepackage[backend=biber,style=numeric,
-sorting=ydnt,defernumbers=true]{biblatex}%mod.
+sorting=ydnt,defernumbers=true]{biblatex}
 \addbibresource{mypubls-ordered.bib}
 \usepackage[colorlinks=true]{hyperref}
-%\DeclareBibliographyCategory{cited}
-%AtEveryCitekey{\addtocategory{cited}{\thefield{entrykey}}}
 \usepackage{gitver}
-
 \usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{etoolbox}
 
 \renewbibmacro{in:}{}
 
+% Each primary category supplies the reference-number colour; both kinds
+% of category are also printed as readable tags, including in greyscale.
+\newcommand*{\ResearchDeclare}[3]{%
+  \DeclareBibliographyCategory{primary-#1}%
+  \DeclareBibliographyCategory{secondary-#1}%
+  \definecolor{research-#1}{HTML}{#2}%
+  \csdef{research-name-#1}{#3}}
+\ResearchDeclare{EIT}{A05A00}{Biomedical and computational EIT}
+\ResearchDeclare{CALDERON}{796000}{Inverse boundary value problems}
+\ResearchDeclare{INDUSTRIAL}{07767D}{Industrial electrical and electromagnetic tomography}
+\ResearchDeclare{METAL}{285CA8}{Electromagnetic object characterisation and detection}
+\ResearchDeclare{CT}{26713A}{Computed tomography and computational imaging}
+\ResearchDeclare{STRAIN}{B12A36}{Strain, stress and eigenstrain tomography}
+\ResearchDeclare{TEXTURE}{9E337D}{Texture and diffraction tomography}
+\ResearchDeclare{RT}{7042A1}{Tensor and rich tomography}
+\ResearchDeclare{MEDIMG}{4E637F}{Other biomedical imaging}
+\ResearchDeclare{RADAR}{845B39}{Radar and wave-based imaging}
+\ResearchDeclare{OTHER}{626262}{Other applied mathematics and inverse problems}
+\newcommand*{\ForResearchCategory}[1]{%
+  \forcsvlist{#1}{EIT,CALDERON,INDUSTRIAL,METAL,CT,STRAIN,TEXTURE,RT,MEDIMG,RADAR,OTHER}}
+\newcommand*{\ResearchPrimary}[2]{\addtocategory{primary-#1}{#2}}
+\newcommand*{\ResearchSecondary}[2]{\addtocategory{secondary-#1}{#2}}
+\input{research-categories.tex}
 
-\DeclareBibliographyCategory{EIT}
-\addtocategory{EIT}{breckon1987mathematical}
-\addtocategory{EIT}{breckon1988some}
-\addtocategory{EIT}{breckon1988ill}
-\addtocategory{EIT}{breckon1988progress}
-\addtocategory{EIT}{breckon1988data}
-\addtocategory{EIT}{breckon1990parallelism}
-\addtocategory{EIT}{breckon1991measurement}
-\addtocategory{EIT}{lidgey1992electrode}
-\addtocategory{EIT}{paulson1992electrode}
-\addtocategory{EIT}{paulson1992hybrid}
-\addtocategory{EIT}{breckon1992problem}
-\addtocategory{EIT}{paulson1992optimal}
-\addtocategory{EIT}{zhu1992voltage}
-\addtocategory{EIT}{zhu1993serial}
-\addtocategory{EIT}{zhu1993adaptive}
-\addtocategory{EIT}{paulson1993optimal}
-\addtocategory{EIT}{paulson1993fast}
-\addtocategory{EIT}{zhu1994development}
-\addtocategory{EIT}{paulson1994fast}
-\addtocategory{EIT}{paulson1995pompus}
-\addtocategory{EIT}{mcleod1995chest}
-\addtocategory{EIT}{molebny1996sensor}
-\addtocategory{EIT}{lionheart1997time}
-\addtocategory{EIT}{Lionheart1997conformal}
-\addtocategory{EIT}{lionheart1998boundary}
-\addtocategory{EIT}{kolehmainen1999recovery}
-\addtocategory{EIT}{lionheart1999uniqueness}
-\addtocategory{EIT}{lionheart1999electrical}
-\addtocategory{EIT}{jerbi2000sensitivity}
-\addtocategory{EIT}{jerbi2000biomedical}
-\addtocategory{EIT}{lionheart2000generalized}
-\addtocategory{EIT}{kerrouche2001physiological}
-\addtocategory{EIT}{mcleod2001electric}
-\addtocategory{EIT}{borsic2001total}
-\addtocategory{EIT}{polydorides2001considerations}
-\addtocategory{EIT}{borsic2001physiological}
-\addtocategory{EIT}{vauhkonen2001matlab}
-\addtocategory{EIT}{polydorides2002krylov}
-\addtocategory{EIT}{borsic2002generation}
-\addtocategory{EIT}{soleimani2002simulation}
-\addtocategory{EIT}{steele2002through}
-\addtocategory{EIT}{polydorides2002matlab}
-\addtocategory{EIT}{ider2003uniqueness}
-\addtocategory{EIT}{polydorides2003adjoint}
-\addtocategory{EIT}{greive2003process}
-\addtocategory{EIT}{Lionheart2003eit}
-\addtocategory{EIT}{soleimani2004reconstruction}
-\addtocategory{EIT}{lionheart2004geometric}
-\addtocategory{EIT}{soleimani2004bayes}
-\addtocategory{EIT}{soleimani2004feasibility}
-\addtocategory{EIT}{soleimani2004improvement}
-\addtocategory{EIT}{adler2005eidors}
-\addtocategory{EIT}{soleimani2005nonlinear}
-\addtocategory{EIT}{soleimani2005nonlinear2}
-\addtocategory{EIT}{lionheart2005reconstruction}
-\addtocategory{EIT}{aykroyde2006conditional}
-\addtocategory{EIT}{woo2006direct}
-\addtocategory{EIT}{adler2007temporal}
-\addtocategory{EIT}{soleimani2006narrow}
-\addtocategory{EIT}{abascal2007validation}
-\addtocategory{EIT}{adler2007information}
-\addtocategory{EIT}{berkel2007reconstruction}
-\addtocategory{EIT}{steel2007eit}
-\addtocategory{EIT}{adler2008measure}
-\addtocategory{EIT}{boyle2008evaluating}
-\addtocategory{EIT}{adler2008simple}
-\addtocategory{EIT}{adler2008greit}
-\addtocategory{EIT}{cooper2008detecting}
-\addtocategory{EIT}{adler2009greit}
-\addtocategory{EIT}{boyle2009artifacts}
-\addtocategory{EIT}{borsic2010vivo}
-\addtocategory{EIT}{adler2010correcting}
-\addtocategory{EIT}{lionheart2010finite}
-\addtocategory{EIT}{paridis2010shape}
-\addtocategory{EIT}{adler2010electrical}
-\addtocategory{EIT}{abascal2011electrical}
-\addtocategory{EIT}{adler2011minimizing}
-\addtocategory{EIT}{grychtol2011importance}
-\addtocategory{EIT}{boyle2012shape}
-\addtocategory{EIT}{lionheart2012resistor}
-\addtocategory{EIT}{grychtol2012impact}
-\addtocategory{EIT}{chauris2012100}
-\addtocategory{EIT}{crabb2012accounting}
-\addtocategory{EIT}{crabb2013mutual}
-\addtocategory{EIT}{seo2013electromagnetic}
-\addtocategory{EIT}{crabb2014mutual}
-\addtocategory{EIT}{tregidgo2014regional}
-\addtocategory{EIT}{frerichs2017chest}
-\addtocategory{EIT}{boyle2017methods}
-\addtocategory{EIT}{borsic2017acceleration}
-\addtocategory{EIT}{tregidgo2017towards}
-\addtocategory{EIT}{basu2017improved}
-\addtocategory{EIT}{crabb2017sensitivity}
-\addtocategory{EIT}{basu2018model}
-\addtocategory{EIT}{wright201864}
-\addtocategory{EIT}{coxson2022machine} 
-
-\DeclareBibliographyCategory{RT}
-\addtocategory{RT}{wensrich2025uniqueness}
-\addtocategory{RT}{lionheart2007analysis}
-\addtocategory{RT}{Hammer2003applications}
-\addtocategory{RT}{hammer2004recent}
-\addtocategory{RT}{tomlinson2004development}
-\addtocategory{RT}{lionheart2009reconstruction}
-\addtocategory{RT}{lionheart2015diffraction}
-\addtocategory{RT}{webber2018three}
-\addtocategory{RT}{sales2018three}
-\addtocategory{RT}{kazantsev2018joint}
-\addtocategory{RT}{lionheart2019histogram}
-\addtocategory{RT}{wensrich2023direct}
-\addtocategory{RT}{desai2020polarimetric}
-\addtocategory{RT}{lionheart2021diffraction}
-\addtocategory{RT}{tovey2020scanning}
-\addtocategory{RT}{fogarty2022recovering}
-%arridge1998nonuniqueness 
-%york2002custom
-%komarudin2003prototype
-
-%joshi2005inverse
-
-%polydorides2008forward
-%liu2008lemon
-%lionheart2008inverse
-%gaburro2009recovering
-
-%polydorides2009ocean
-%storteig2010current
-%kotasidis2010space PET
-%kotasidis2010direct PET
-%kotasidis2010fast PET
-%gaburro2010determining
-%betcke2010system
-%wadeson2010scatterkotasidis2011evaluation
-%
-%angelis2010performance PET
-%kotasidis2011single PET
-%angelis2011performance PET
-%markiewicz2011custom PET
-%kotasidis2011evaluation PET
-%markiewicz2011assessment PET
-%kotasidis2011impact PET
-%thompson2011optimisation CT
-%markiewicz2011pet PET
-%thompson2012real CT
-%thompson2012high CT
-%betcke2013multi CT
-%angelis2013acceleration PET
-%thompson2014gpu CT
-%kazantsev2014novel CT
-%kotasidis2014image PET
-%coban2014regularised CT
-%angelis2014evaluation PET
-%kazantsev2014multimodal CT
-%
-%watson2014svd RADAR
-
-%
-%thompson2015high CT
-%kazantsev20154d CT
-%kazantsev2015employing CT
-%warnett2016towards CT
-%kazantsev2016temporal CT 
-%kazantsev2016sparsity CT
-%khairuddin2016characterization fish
-%jorgensen2016effect CT
-%lionheart2017non CT
-%lionheart2017polarization fish
-%jorgensen2017sparsebeads CT
-%khairuddin2017classification fish
-%yunos2017identification fish
-%webber2018three RT
-%sales2018three RT
-%kazantsev2018joint RT
-%khairuddin2018classification fish
-%lionheart2019histogram RT
-%doeva2020lipschitz
-%pettersen2022oc PET 
-%meric2023hybrid PET
-%wensrich2023direct RT
-%watson2024resolving Radar
-\DeclareBibliographyCategory{METAL}
-\addtocategory{METAL}{higson2002development}
-\addtocategory{METAL}{tamburrino2003non}
-\addtocategory{METAL}{lionheart2003sensitivity}
-\addtocategory{METAL}{soleimani2003image}
-\addtocategory{METAL}{soleimani2003forward}
-\addtocategory{METAL}{higson2003development}
-\addtocategory{METAL}{soleimani2004image}
-\addtocategory{METAL}{soleimani2004molten}
-\addtocategory{METAL}{soleimani2004magnetostatic}
-\addtocategory{METAL}{soleimani2007image}
-\addtocategory{METAL}{ma2007feasibility}
-\addtocategory{METAL}{ledger2013perturbation}
-\addtocategory{METAL}{ledger2016understanding}
-\addtocategory{METAL}{ledger2016electromagnetic}
-\addtocategory{METAL}{ledger2017generalised}
-\addtocategory{METAL}{ledger2017magnetic}
-\addtocategory{METAL}{peyton2017walk}
-\addtocategory{METAL}{ledger2018explicit}
-\addtocategory{METAL}{ledger2019characterisation}
-\addtocategory{METAL}{ledger2022minimal}
-\addtocategory{METAL}{ozdeuger2023measuring}
-\addtocategory{METAL}{ledger2023properties}
-\addtocategory{METAL}{ledger2025characterising}
-\addtocategory{METAL}{ledger2025howfar}
-\addtocategory{METAL}{ledger2025characterising}
-
-
-
-\DeclareBibliographyCategory{TOMO}
-\addtocategory{TOMO}{thompson2015high}
-\addtocategory{TOMO}{thompson2011optimisation}
-\addtocategory{TOMO}{thompson2012real}
-\addtocategory{TOMO}{thompson2012high}
-\addtocategory{TOMO}{betcke2013multi}
-\addtocategory{TOMO}{thompson2014gpu}
-\addtocategory{TOMO}{kazantsev2014novel}
-\addtocategory{TOMO}{coban2014regularised}
-\addtocategory{TOMO}{kazantsev2014multimodal}
-\addtocategory{TOMO}{thompson2015high}
-\addtocategory{TOMO}{kazantsev20154d}
-\addtocategory{TOMO}{kazantsev2015employing}
-\addtocategory{TOMO}{warnett2016towards}
-\addtocategory{TOMO}{kazantsev2016temporal} 
-\addtocategory{TOMO}{kazantsev2016sparsity}
-\addtocategory{TOMO}{jorgensen2016effect}
-\addtocategory{TOMO}{lionheart2017non}
-\addtocategory{TOMO}{jorgensen2017sparsebeads}
-\addtocategory{TOMO}{hansen2021computed}
-\addtocategory{TOMO}{lionheart2009reconstruction}
-
-\DeclareBibliographyCategory{PET}
-\addtocategory{PET}{kotasidis2010space}
-\addtocategory{PET}{kotasidis2010direct}
-\addtocategory{PET}{kotasidis2010fast}
-\addtocategory{PET}{angelis2010performance}
-\addtocategory{PET}{kotasidis2011single}
-\addtocategory{PET}{angelis2011performance}
-\addtocategory{PET}{markiewicz2011custom}
-\addtocategory{PET}{kotasidis2011evaluation}
-\addtocategory{PET}{markiewicz2011assessment}
-\addtocategory{PET}{kotasidis2011impact}
-\addtocategory{PET}{markiewicz2011pet}
-\addtocategory{PET}{angelis2013acceleration}
-\addtocategory{PET}{kotasidis2014image}
-\addtocategory{PET}{angelis2014evaluation}
-\addtocategory{PET}{pettersen2022oc}
-\addtocategory{PET}{meric2023hybrid}
-\addtocategory{PET}{setterdahl2024image}
-\addtocategory{PET}{skjerdal2025range}
-\addtocategory{PET}{setterdahl2025enhancing}
-\addtocategory{PET}{setterdahl2025evaluating}
-
-
-
+\newcommand*{\ResearchPickColour}[1]{%
+  \ifcategory{primary-#1}{\def\ResearchLabelColour{research-#1}}{}}
+\newcommand*{\ResearchLabel}[1]{%
+  \begingroup
+  \def\ResearchLabelColour{black}%
+  \ForResearchCategory{\ResearchPickColour}%
+  \textcolor{\ResearchLabelColour}{\mkbibbrackets{#1}}%
+  \endgroup}
 \AtBeginBibliography{%
-	\DeclareFieldFormat{labelnumberwidth}%
-	{\ifcategory{EIT}% if
-		{\color{orange}\mkbibbrackets{#1}}% then
-		{\ifcategory{METAL}% else if
-			{\color{blue}\mkbibbrackets{#1}}% then
-			{\ifcategory{TOMO}% else if
-				{\color{green}\mkbibbrackets{#1}}% then
-				{\ifcategory{PET}
-				{\color{purple}\mkbibbrackets{#1}}	
-				{\mkbibbrackets{#1}}%else
-				}% end if
-			}% end if
-		}% end if
-}}
-\AtEveryBibitem%
-{\ifcategory{EIT}% if
-	{\color{orange}}% then
-	{\ifcategory{METAL}% else if
-		{\color{blue}}% then
-		{\ifcategory{TOMO}% else if
-			{\color{green}}% then
-			{\ifcategory{PET}%else if
-			  {\color{purple}} %else
-			  {\ifcategory{RT}
-		      {\color{red}}}
-	          {} }
-		}% end if
-	}% end if
-}% end if
+  \DeclareFieldFormat{labelnumberwidth}{\ResearchLabel{#1}}}
+
+\newcommand*{\ResearchPrintPrimary}[1]{%
+  \ifcategory{primary-#1}{%
+    \setunit{\addspace}%
+    \printtext{\textcolor{research-#1}{\textsf{\footnotesize\textbf{[#1]}}}}}{}}
+\newcommand*{\ResearchPrintSecondary}[1]{%
+  \ifcategory{secondary-#1}{%
+    \setunit{\addspace}%
+    \printtext{\textcolor{research-#1}{\textsf{\footnotesize[#1]}}}}{}}
+\renewbibmacro*{finentry}{%
+  \ForResearchCategory{\ResearchPrintPrimary}%
+  \ForResearchCategory{\ResearchPrintSecondary}%
+  \finentry}
+
+\newcommand*{\ResearchLegendItem}[1]{%
+  \par\noindent\textcolor{research-#1}{\textsf{\textbf{#1}}}:
+  \csuse{research-name-#1}.}
 
 \title{William R.B. Lionheart: publication list.}
 \begin{document}
 \maketitle
-Papers on the inverse conductivity problem including biomedical and industrial application are listed in \textcolor{orange}{orange}.  Papers on magnetic induction imaging including industrial and medical  monitoring and metal imaging for security and mine detection are in \textcolor{blue}{blue}.  Work on Positron Emission Tomography and proton therapy dose imaging are in \textcolor{purple}. Papers on X-ray attenuation tomography including applications to security screening, materials and manufacturing are in \textcolor{green}{green}. In \textcolor{green}{green} are papers on rich tomography methods including spectroscopic and diffraction imaging methods, polarized light and neutron Bragg edge imaging of strain, and polarimetric neutron imaging of magnetic fields. See also \href{https://scholar.google.com/citations?user=S1QF1uQAAAAJ&hl=en}{Google Scholar}. Orcid ID \href{https://orcid.org/0000-0003-0971-4678}{0000-0003-0971-4678}.
 
-	\begin{refsection}[mypubls-ordered.bib]
-		\nocite{*} 
-		\printbibliography[resetnumbers=true,
-		title={References reverse chronological order}]   
-	\end{refsection}
+Publications are listed in reverse chronological order. The reference number
+is coloured according to the primary research category. The bold tag at the
+end of each entry gives that category; additional plain tags indicate
+secondary research areas. A publication appears only once per BibTeX entry,
+regardless of the number of tags.
 
-\small{This bibliography is available on \href{https://github.com/billlion/lionheartbibliography}{Github} under Creative Commons license, with releases archived on Zenodo}
+{\small
+\ForResearchCategory{\ResearchLegendItem}
+\par}
+\medskip
+See also \href{https://scholar.google.com/citations?user=S1QF1uQAAAAJ&hl=en}{Google Scholar}.
+ORCID ID \href{https://orcid.org/0000-0003-0971-4678}{0000-0003-0971-4678}.
+
+\begin{refsection}[mypubls-ordered.bib]
+  \nocite{*}
+  \printbibliography[resetnumbers=true,title={References reverse chronological order}]
+\end{refsection}
+
+\small{This bibliography is available on
+\href{https://github.com/billlion/lionheartbibliography}{GitHub}
+under Creative Commons license, with releases archived on Zenodo.}
 
 \versionBox
 \end{document}
