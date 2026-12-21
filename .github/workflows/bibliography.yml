@@ -25,18 +25,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             make latexmk biber texlive-latex-extra texlive-bibtex-extra \
-            texlive-fonts-recommended
+            texlive-fonts-recommended \
+            texlive-plain-generic
       - name: Validate and build both PDFs
         run: make
 
-      - name: Build both documents
-        run: |
-          git describe --tags --always --dirty
-          for doc in BiblioBLreverse anotatedbibWRBL; do
-            latexmk -pdf -shell-escape -interaction=nonstopmode \
-              -halt-on-error -file-line-error "$doc.tex"
-            test -s "$doc.pdf"
-          done
 
       - name: Upload PDFs for review
         uses: actions/upload-artifact@v4
