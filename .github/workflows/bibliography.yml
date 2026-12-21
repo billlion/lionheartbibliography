@@ -1,0 +1,79 @@
+name: Build bibliography PDFs
+
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out exact revision with Git tags
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install LaTeX and Biber
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk biber texlive-latex-extra texlive-bibtex-extra \
+            texlive-fonts-recommended
+
+      - name: Validate research categories
+        run: python3 validate_categories.py
+
+      - name: Build both documents
+        run: |
+          git describe --tags --always --dirty
+          for doc in BiblioBLreverse anotatedbibWRBL; do
+            latexmk -pdf -shell-escape -interaction=nonstopmode \
+              -halt-on-error -file-line-error "$doc.tex"
+            test -s "$doc.pdf"
+          done
+
+      - name: Upload PDFs for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: bibliography-pdfs
+          path: |
+            BiblioBLreverse.pdf
+            anotatedbibWRBL.pdf
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download built PDFs
+        uses: actions/download-artifact@v4
+        with:
+          name: bibliography-pdfs
+
+      - name: Create draft GitHub release (do not publish)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Expected a version tag like v1.1.0" >&2
+            exit 1
+          fi
+          # Never replace assets in an existing release.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; inspect it before proceeding." >&2
+            exit 1
+          fi
+          gh release create "$TAG" BiblioBLreverse.pdf anotatedbibWRBL.pdf \
+            --draft --verify-tag --title "$TAG" --notes-from-tag
